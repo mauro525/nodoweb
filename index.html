@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nodo Web | Páginas web para tu negocio</title>
+<style>
+:root{--bg:#fff8f1;--fg:#1a1411;--muted:#6f625a;--card:#ffffff;--line:#f0dfd2;--a1:#ff5a1f;--a2:#ff2e7e;--a3:#ffc83d;--accent-fg:#fff;--shadow:0 10px 30px rgba(255,90,31,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140f0d;--fg:#fbf3ec;--muted:#b3a399;--card:#1e1613;--line:#3a2b25;--shadow:0 10px 30px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#140f0d;--fg:#fbf3ec;--muted:#b3a399;--card:#1e1613;--line:#3a2b25;--shadow:0 10px 30px rgba(0,0,0,.4)}
+html{color-scheme:light dark;scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;overflow-x:hidden}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px;position:relative}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;z-index:0;pointer-events:none}
+.b1{width:280px;height:280px;background:var(--a1);top:-60px;right:-90px}
+.b2{width:240px;height:240px;background:var(--a2);top:260px;left:-110px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;position:relative;z-index:1}
+.logo{font-weight:900;letter-spacing:-.03em;font-size:1.15rem}
+.logo i{font-style:normal;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--a1),var(--a2));color:var(--accent-fg);padding:14px 24px;border-radius:999px;font-weight:800;text-decoration:none;box-shadow:0 8px 22px rgba(255,46,126,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.btn.small{padding:9px 16px;font-size:.88rem}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:none;border:2px solid var(--line)}
+.hero{padding:40px 0 30px;position:relative;z-index:1}
+.chip{display:inline-block;background:var(--a3);color:#1a1411;font-weight:800;font-size:.8rem;padding:6px 12px;border-radius:999px;transform:rotate(-2deg);margin-bottom:18px}
+h1{font-size:clamp(2.3rem,9vw,4.2rem);line-height:1.02;letter-spacing:-.04em;margin:0 0 18px;font-weight:900}
+h1 span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:1.12rem;color:var(--muted);max-width:540px;margin:0 0 26px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:700;font-size:.9rem;box-shadow:var(--shadow)}
+section{padding:36px 0;position:relative;z-index:1}
+h2{font-size:clamp(1.6rem,5vw,2.2rem);letter-spacing:-.03em;margin:0 0 8px;font-weight:900}
+.sub{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card .ico{font-size:1.8rem;margin-bottom:8px}
+.card h3{margin:0 0 6px;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.num{display:inline-flex;width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;align-items:center;justify-content:center;font-weight:900;margin-bottom:10px}
+.plans{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));align-items:stretch}
+.plan{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;position:relative;box-shadow:var(--shadow)}
+.plan.hot{border-color:var(--a2);transform:scale(1.02)}
+.tag{position:absolute;top:-13px;right:18px;background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff;font-weight:800;font-size:.75rem;padding:6px 12px;border-radius:999px}
+.plan h3{margin:0;font-size:1.4rem;font-weight:900}
+.plan .for{color:var(--muted);font-size:.9rem;margin:2px 0 14px}
+.price{font-size:2.3rem;font-weight:900;letter-spacing:-.03em;margin-bottom:14px}
+.plan ul{list-style:none;padding:0;margin:0 0 20px;flex:1}
+.plan li{padding:6px 0 6px 26px;position:relative;font-size:.95rem}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--a2);font-weight:900}
+.plan .btn{text-align:center}
+.cta{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-radius:28px;padding:38px 22px;text-align:center;margin:20px 0 40px;position:relative;z-index:1}
+.cta h2{color:#fff}
+.cta p{margin:0 0 20px;opacity:.92}
+.cta .btn{background:#fff;color:#1a1411;box-shadow:none}
+.rev{display:flex;flex-direction:column;gap:12px}
+.rev .stars{color:var(--a3);letter-spacing:2px;font-size:1.05rem}
+.rev q{quotes:"“" "”";font-size:.98rem;line-height:1.5}
+.rev .who{color:var(--muted);font-size:.85rem;font-weight:700}
+footer{padding:10px 0 30px;color:var(--muted);font-size:.85rem;text-align:center;position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div class="wrap">
+<header>
+  <div class="logo">Nodo Web<i>.</i></div>
+  <a class="btn small" href="https://wa.me/5491162968461?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20web%20para%20mi%20negocio" target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<div class="hero">
+  <span class="chip">🔥 Webs para emprendedores</span>
+  <h1>Tu negocio, <span>online</span> y a otro nivel.</h1>
+  <p>Hago páginas web con onda para locales y emprendimientos. Que te encuentren, te amen y te escriban por WhatsApp.</p>
+  <div class="row">
+    <a class="btn" href="#planes">Ver planes</a>
+    <a class="btn ghost" href="https://wa.me/5491162968461?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20web%20para%20mi%20negocio" target="_blank" rel="noopener">Hablemos</a>
+  </div>
+  <div class="stats">
+    <div class="stat">📱 Hecha para celular</div>
+    <div class="stat">⚡ Lista en 1 a 2 días</div>
+    <div class="stat">💬 Con WhatsApp</div>
+  </div>
+</div>
+
+<section>
+  <h2>Qué vas a tener</h2>
+  <p class="sub">Todo lo que tu negocio necesita para vender más.</p>
+  <div class="grid">
+    <div class="card"><div class="ico">🎨</div><h3>Diseño a tu medida</h3><p>Tus colores, tu logo y tu estilo. Nada de plantillas aburridas.</p></div>
+    <div class="card"><div class="ico">💬</div><h3>Botón de WhatsApp</h3><p>Tus clientes te escriben con un toque, directo desde la web.</p></div>
+    <div class="card"><div class="ico">🛍️</div><h3>Catálogo o menú</h3><p>Productos, servicios, precios y fotos bien ordenados.</p></div>
+    <div class="card"><div class="ico">📍</div><h3>Ubicación y redes</h3><p>Mapa, horarios e Instagram para que te encuentren fácil.</p></div>
+  </div>
+</section>
+
+<section id="planes">
+  <h2>Elegí tu plan</h2>
+  <p class="sub">Precios claros, sin letra chica.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>Arranque</h3><div class="for">Para dar el primer paso</div>
+      <div class="price">$150.000</div>
+      <ul><li>Página de 1 sección</li><li>Diseño para celular</li><li>Botón de WhatsApp</li><li>Redes y ubicación</li><li>Publicada y online</li></ul>
+      <a class="btn ghost" href="https://wa.me/5491162968461?text=Hola%2C%20me%20interesa%20el%20plan%20Arranque" target="_blank" rel="noopener">Quiero Arranque</a>
+    </div>
+    <div class="plan hot">
+      <span class="tag">⭐ Más elegido</span>
+      <h3>Despegue</h3><div class="for">Para crecer en serio</div>
+      <div class="price">$200.000</div>
+      <ul><li>Hasta 5 secciones</li><li>Catálogo o menú con fotos</li><li>Mapa y horarios</li><li>Aparecer en Google</li><li>Todo lo de Arranque</li></ul>
+      <a class="btn" href="https://wa.me/5491162968461?text=Hola%2C%20me%20interesa%20el%20plan%20Despegue" target="_blank" rel="noopener">Quiero Despegue</a>
+    </div>
+    <div class="plan">
+      <h3>Imperio</h3><div class="for">Para ir con todo</div>
+      <div class="price">$250.000</div>
+      <ul><li>Web completa a medida</li><li>Dominio propio (.com)</li><li>Formulario o reservas</li><li>Soporte por 30 días</li><li>Todo lo de Despegue</li></ul>
+      <a class="btn ghost" href="https://wa.me/5491162968461?text=Hola%2C%20me%20interesa%20el%20plan%20Imperio" target="_blank" rel="noopener">Quiero Imperio</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Así trabajamos</h2>
+  <div class="grid">
+    <div class="card"><div class="num">1</div><h3>Me contás tu idea</h3><p>Charlamos de tu negocio y lo que necesitás.</p></div>
+    <div class="card"><div class="num">2</div><h3>Te muestro un borrador</h3><p>Lo ves y pedimos los cambios que quieras.</p></div>
+    <div class="card"><div class="num">3</div><h3>Salís al aire</h3><p>Tu web queda online en 1 a 2 días, lista para recibir clientes.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Por qué elegirme</h2>
+  <p class="sub">Simple, claro y directo.</p>
+  <div class="grid">
+    <div class="card"><div class="ico">💸</div><h3>Precios claros</h3><p>3 planes con todo detallado. Sin sorpresas ni letra chica.</p></div>
+    <div class="card"><div class="ico">🤝</div><h3>Trato directo</h3><p>Hablás conmigo por WhatsApp, sin intermediarios ni vueltas.</p></div>
+    <div class="card"><div class="ico">🎯</div><h3>Pensada para vender</h3><p>Una web a tu medida, hecha para que tus clientes te escriban.</p></div>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>¿Arrancamos con tu web?</h2>
+  <p>Escribime y te armo una propuesta para tu negocio.</p>
+  <a class="btn" href="https://wa.me/5491162968461?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20web%20para%20mi%20negocio" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+</div>
+
+<footer>© 2026 Nodo Web · Páginas web para emprendimientos</footer>
+</div>
+</body>
+</html>
